@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cloud Dhobi – Customer Feedback</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ════════ PAGE 1: FEEDBACK FORM ════════ -->
+  <div class="page active" id="page1">
+    <div class="card">
+
+      <div class="logo">
+        <span class="logo-emoji"></span>
+        <span class="logo-name">Cloud Dhobi</span>
+      </div>
+      <div class="logo-tag">Fresh · Fast · Flawless</div>
+
+      <div class="form-title">Share Your Experience</div>
+      <div class="form-sub">Help us make every wash perfect for you ✨</div>
+
+      <div class="field">
+        <label for="f_name">Your Name</label>
+        <input type="text" id="f_name" placeholder="e.g. Cloud Dhobi" required />
+        <div class="name-error" id="nameErr">⚠ Please enter your name before submitting.</div>
+      </div>
+
+      <div class="field">
+        <label for="f_order">Phone no.</label>
+        <input type="text" id="f_order" placeholder="e.g.  +91-977376606" required />
+        <div class="phone-error" id="phoneErr">⚠ Please enter your phone number before submitting.</div>
+      </div>
+      
+      <div class="field">
+        <label for="f_service">Service Used</label>
+        <select id="f_service" required>
+          <option value="">– Select a Service –</option>
+          <option>Wash &amp; Fold</option>
+          <option>Wash &amp; Iron</option>
+          <option>Dry Cleaning</option>
+          <option>premium Laundry</option>
+          <option>Express Laundry</option>
+          <option>Shoe Cleaning</option>
+          <option>Sofa Cleaning</option>
+          <option>Carpet Cleaning</option>
+          <option>Curtain Cleaning</option>
+        </select>
+        <div class="select-error" id="serviceErr">⚠ Please select a service before submitting.</div>
+      </div>
+
+      <div class="field">
+        <label>Rate Your Experience (1–5 Stars)</label>
+        <div class="stars" id="starRow">
+          <span class="star" data-n="1">★</span>
+          <span class="star" data-n="2">★</span>
+          <span class="star" data-n="3">★</span>
+          <span class="star" data-n="4">★</span>
+          <span class="star" data-n="5">★</span>
+        </div>
+        <div class="rating-text" id="ratingText">Tap a star to rate</div>
+        <div class="star-error" id="starErr">⚠ Please select a rating before submitting.</div>
+      </div>
+
+      <div class="field">
+        <label for="f_remarks">Your Remarks</label>
+        <textarea id="f_remarks" placeholder="Tell us what you loved or how we can do better…" required></textarea>
+        <div class="remarks-error" id="remarksErr">⚠ Please enter your remarks before submitting.</div>
+      </div>
+
+      <button class="submit-btn" onclick="handleSubmit()">
+        Submit Feedback 🚀
+      </button>
+
+    </div>
+  </div>
+
+  <!-- ════════ PAGE 2: WASHING MACHINE ANIMATION ════════ -->
+  <div class="page" id="page2">
+    <div class="wm-wrapper">
+
+      <!-- Machine Body -->
+      <div class="wm-outer" id="wmOuter">
+        <div class="wm-body"></div>
+
+        <!-- Top Control Panel -->
+        <div class="wm-panel">
+          <div class="wm-knob" id="knob"></div>
+          <div class="wm-led led-green" id="led"></div>
+          <div class="wm-display" id="timerDisp">00:00</div>
+          <div class="wm-led led-red"></div>
+        </div>
+
+        <!-- Door Porthole Ring -->
+        <div class="wm-porthole-ring" id="portholeRing">
+
+          <!-- Glass Window -->
+          <div class="wm-glass" id="wmGlass">
+            <div class="wm-water" id="wmWater"></div>
+
+            <!-- Spinning Drum -->
+            <div class="wm-drum" id="wmDrum">
+              <div class="dhole" style="top:12%;left:44%;"></div>
+              <div class="dhole" style="top:30%;left:78%;"></div>
+              <div class="dhole" style="top:66%;left:78%;"></div>
+              <div class="dhole" style="top:80%;left:44%;"></div>
+              <div class="dhole" style="top:66%;left:10%;"></div>
+              <div class="dhole" style="top:30%;left:10%;"></div>
+              <div class="dhole" style="top:44%;left:44%;width:14px;height:14px;"></div>
+              <!-- Bubbles inside drum -->
+              <div class="drum-bubble" style="width:10px;height:10px;top:30%;left:25%;animation-duration:1.2s;"></div>
+              <div class="drum-bubble" style="width:7px;height:7px;top:55%;left:60%;animation-duration:0.9s;animation-delay:.3s;"></div>
+              <div class="drum-bubble" style="width:8px;height:8px;top:20%;left:60%;animation-duration:1.5s;animation-delay:.6s;"></div>
+            </div>
+
+            <!-- Glass shine overlay -->
+            <div class="wm-shine"></div>
+          </div>
+
+          <!-- Steam Puffs -->
+          <div class="steam-puff" id="st1" style="width:14px;height:14px;top:8px;left:50%;animation-delay:0s;"></div>
+          <div class="steam-puff" id="st2" style="width:10px;height:10px;top:4px;left:35%;animation-delay:0.4s;"></div>
+          <div class="steam-puff" id="st3" style="width:12px;height:12px;top:6px;left:65%;animation-delay:0.8s;"></div>
+
+          <!-- T-Shirt Emerges -->
+          <div class="tshirt-wrap" id="tshirtWrap">👕</div>
+
+        </div><!-- /porthole-ring -->
+
+        <!-- Bottom Strip -->
+        <div class="wm-bottom-strip">
+          <div class="wm-vent"></div>
+          <div class="wm-vent round"></div>
+          <div class="wm-vent"></div>
+        </div>
+      </div><!-- /wm-outer -->
+
+      <!-- Progress Bar -->
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="progressFill"></div>
+      </div>
+
+      <!-- Status Message -->
+      <div class="status-bar" id="statusBar">Starting wash cycle…</div>
+
+    </div>
+  </div>
+
+  <!-- ════════ PAGE 3: THANK YOU ════════ -->
+  <div class="page" id="page3">
+    <div class="ty-card">
+      <span class="ty-icon">🎉</span>
+      <div class="ty-title">Thank You!</div>
+      <div class="ty-stars" id="tyStars"></div>
+      <p class="ty-msg">
+        Thank you for giving your <strong>genuine feedback!</strong><br />
+        Your clothes came out <strong>fresh &amp; spotless</strong> — just like our promise. 👕✨
+      </p>
+      <p class="ty-msg" id="tyPersonal"></p>
+      <div class="ty-brand">— Team Cloud Dhobi ☁️🧺</div>
+      <button class="back-btn" onclick="resetAll()">✦ Rate Again</button>
+    </div>
+  </div>
+
+  <script src="js/bubbles.js"></script>
+  <script src="js/stars.js"></script>
+  <script src="js/animation.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
